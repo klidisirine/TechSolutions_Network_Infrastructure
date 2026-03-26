@@ -1,0 +1,42 @@
+! ============================================
+! R-IT1 — Backbone Router
+! Router-ID: 3.3.3.3
+! TechSolutions SARL — Group 3A51
+! ============================================
+
+! --- Serial Interfaces ---
+interface Serial0/0
+ ip address 203.0.113.18 255.255.255.252
+ no shutdown
+
+interface Serial0/1
+ ip address 203.0.113.34 255.255.255.252
+ no shutdown
+
+interface Serial0/2
+ ip address 203.0.113.46 255.255.255.252
+ no shutdown
+
+interface Serial0/3
+ ip address 203.0.113.54 255.255.255.252
+ no shutdown
+
+interface Serial0/4
+ ip address 203.0.113.58 255.255.255.252
+ no shutdown
+
+! --- LAN Interface (to IT1 department) ---
+interface FastEthernet0/0
+ ip address 203.0.112.14 255.255.255.252
+ no shutdown
+
+! --- OSPF Configuration ---
+router ospf 1
+ router-id 3.3.3.3
+ network 203.0.113.4 0.0.0.3 area 0
+ network 203.0.113.20 0.0.0.3 area 0
+ network 203.0.113.36 0.0.0.3 area 0
+ network 203.0.113.40 0.0.0.3 area 0
+ network 203.0.113.44 0.0.0.3 area 0
+ network 203.0.112.8 0.0.0.3 area 0
+ log-adjacency-changes

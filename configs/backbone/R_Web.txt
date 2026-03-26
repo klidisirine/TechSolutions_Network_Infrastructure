@@ -1,0 +1,42 @@
+! ============================================
+! R-Web — Backbone Router
+! Router-ID: 2.2.2.2
+! TechSolutions SARL — Group 3A51
+! ============================================
+
+! --- Serial Interfaces ---
+interface Serial0/0
+ ip address 203.0.113.6 255.255.255.252
+ no shutdown
+
+interface Serial0/1
+ ip address 203.0.113.22 255.255.255.252
+ no shutdown
+
+interface Serial0/2
+ ip address 203.0.113.37 255.255.255.252
+ no shutdown
+
+interface Serial0/3
+ ip address 203.0.113.41 255.255.255.252
+ no shutdown
+
+interface Serial0/4
+ ip address 203.0.113.45 255.255.255.252
+ no shutdown
+
+! --- LAN Interface (to Web department) ---
+interface FastEthernet0/0
+ ip address 203.0.112.10 255.255.255.252
+ no shutdown
+
+! --- OSPF Configuration ---
+router ospf 1
+ router-id 2.2.2.2
+ network 203.0.113.0 0.0.0.3 area 0
+ network 203.0.113.20 0.0.0.3 area 0
+ network 203.0.113.24 0.0.0.3 area 0
+ network 203.0.113.28 0.0.0.3 area 0
+ network 203.0.113.32 0.0.0.3 area 0
+ network 203.0.112.0 0.0.0.3 area 0
+ log-adjacency-changes

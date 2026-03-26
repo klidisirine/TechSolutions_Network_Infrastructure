@@ -1,0 +1,42 @@
+! ============================================
+! R-NFS — Backbone Router (Collaboration)
+! Router-ID: 6.6.6.6
+! TechSolutions SARL — Group 3A51
+! ============================================
+
+! --- Serial Interfaces ---
+interface Serial0/0
+ ip address 203.0.113.10 255.255.255.252
+ no shutdown
+
+interface Serial0/1
+ ip address 203.0.113.26 255.255.255.252
+ no shutdown
+
+interface Serial0/2
+ ip address 203.0.113.38 255.255.255.252
+ no shutdown
+
+interface Serial0/3
+ ip address 203.0.113.49 255.255.255.252
+ no shutdown
+
+interface Serial0/4
+ ip address 203.0.113.53 255.255.255.252
+ no shutdown
+
+! --- LAN Interface (to Collaboration department) ---
+interface FastEthernet0/0
+ ip address 203.0.112.6 255.255.255.252
+ no shutdown
+
+! --- OSPF Configuration ---
+router ospf 1
+ router-id 6.6.6.6
+ network 203.0.113.16 0.0.0.3 area 0
+ network 203.0.113.32 0.0.0.3 area 0
+ network 203.0.113.44 0.0.0.3 area 0
+ network 203.0.113.52 0.0.0.3 area 0
+ network 203.0.113.56 0.0.0.3 area 0
+ network 203.0.112.16 0.0.0.3 area 0
+ log-adjacency-changes

@@ -1,0 +1,42 @@
+! ============================================
+! R-IT2 — Backbone Router
+! Router-ID: 4.4.4.4
+! TechSolutions SARL — Group 3A51
+! ============================================
+
+! --- Serial Interfaces ---
+interface Serial0/0
+ ip address 203.0.113.14 255.255.255.252
+ no shutdown
+
+interface Serial0/1
+ ip address 203.0.113.30 255.255.255.252
+ no shutdown
+
+interface Serial0/2
+ ip address 203.0.113.42 255.255.255.252
+ no shutdown
+
+interface Serial0/3
+ ip address 203.0.113.50 255.255.255.252
+ no shutdown
+
+interface Serial0/4
+ ip address 203.0.113.57 255.255.255.252
+ no shutdown
+
+! --- LAN Interface (to IT2 department) ---
+interface FastEthernet0/0
+ ip address 203.0.112.18 255.255.255.252
+ no shutdown
+
+! --- OSPF Configuration ---
+router ospf 1
+ router-id 4.4.4.4
+ network 203.0.113.8 0.0.0.3 area 0
+ network 203.0.113.24 0.0.0.3 area 0
+ network 203.0.113.36 0.0.0.3 area 0
+ network 203.0.113.48 0.0.0.3 area 0
+ network 203.0.113.52 0.0.0.3 area 0
+ network 203.0.112.4 0.0.0.3 area 0
+ log-adjacency-changes

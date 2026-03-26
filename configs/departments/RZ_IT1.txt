@@ -1,0 +1,94 @@
+! ============================================
+! RZ-IT1 — Department Router (Supervision IT1)
+! Subnet: 10.10.32.0/21
+! Gateway: 10.10.32.1
+! TechSolutions SARL — Group 3A51
+! ============================================
+
+! --- LAN Interface (inside) ---
+interface FastEthernet0/1
+ ip address 10.10.32.1 255.255.248.0
+ ip nat inside
+ no shutdown
+
+! --- WAN Interface (outside, to backbone) ---
+interface FastEthernet0/0
+ ip address 203.0.112.17 255.255.255.252
+ ip nat outside
+ no shutdown
+
+! --- DHCP Configuration ---
+ip dhcp excluded-address 10.10.32.1
+ip dhcp excluded-address 10.10.32.100
+
+ip dhcp pool IT1-SUPERVISION
+ network 10.10.32.0 255.255.248.0
+ default-router 10.10.32.1
+ dns-server 8.8.8.8
+
+! --- NAT Configuration ---
+ip nat inside source list 51 interface FastEthernet0/0 overload
+access-list 51 permit 10.10.32.0 0.0.7.255
+
+! --- Default Route ---
+ip route 0.0.0.0 0.0.0.0 203.0.112.18
+
+! --- IPsec Phase 1 : IKE/ISAKMP ---
+crypto isakmp policy 10
+ encryption aes
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+crypto isakmp enable
+
+! --- IPsec Phase 2 ---
+crypto ipsec transform-set TS_IPSEC esp-aes esp-sha-hmac
+ mode transport
+
+crypto ipsec profile IPSEC_PROTECT_GRE
+ set transform-set TS_IPSEC
+
+! --- Pre-shared Keys ---
+crypto isakmp key VPN_KEY address 203.0.112.1
+crypto isakmp key VPN_KEY address 203.0.112.5
+crypto isakmp key VPN_KEY address 203.0.112.9
+crypto isakmp key VPN_KEY address 203.0.112.13
+
+! --- Tunnel to BD ---
+interface Tunnel51
+ ip address 192.168.100.14 255.255.255.252
+ tunnel source FastEthernet0/0
+ tunnel destination 203.0.112.1
+ tunnel protection ipsec profile IPSEC_PROTECT_GRE
+ no shutdown
+
+! --- Tunnel to Collaboration ---
+interface Tunnel52
+ ip address 192.168.100.26 255.255.255.252
+ tunnel source FastEthernet0/0
+ tunnel destination 203.0.112.5
+ tunnel protection ipsec profile IPSEC_PROTECT_GRE
+ no shutdown
+
+! --- Tunnel to Web ---
+interface Tunnel53
+ ip address 192.168.100.34 255.255.255.252
+ tunnel source FastEthernet0/0
+ tunnel destination 203.0.112.9
+ tunnel protection ipsec profile IPSEC_PROTECT_GRE
+ no shutdown
+
+! --- Tunnel to IT2 ---
+interface Tunnel54
+ ip address 192.168.100.38 255.255.255.252
+ tunnel source FastEthernet0/0
+ tunnel destination 203.0.112.13
+ tunnel protection ipsec profile IPSEC_PROTECT_GRE
+ no shutdown
+
+! --- Static Routes via Tunnels ---
+ip route 10.10.48.0 255.255.255.0 Tunnel51
+ip route 10.10.0.0  255.255.255.0 Tunnel53
+ip route 10.10.50.0 255.255.255.0 Tunnel52
+ip route 10.10.40.0 255.255.255.0 Tunnel54

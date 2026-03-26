@@ -1,0 +1,36 @@
+! ============================================
+! R-Internet — Backbone Router
+! Router-ID: 1.1.1.1
+! TechSolutions SARL — Group 3A51
+! ============================================
+
+! --- Serial Interfaces ---
+interface Serial0/0
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+
+interface Serial0/1
+ ip address 203.0.113.5 255.255.255.252
+ no shutdown
+
+interface Serial0/2
+ ip address 203.0.113.9 255.255.255.252
+ no shutdown
+
+interface Serial0/3
+ ip address 203.0.113.13 255.255.255.252
+ no shutdown
+
+interface Serial0/4
+ ip address 203.0.113.17 255.255.255.252
+ no shutdown
+
+! --- OSPF Configuration ---
+router ospf 1
+ router-id 1.1.1.1
+ network 203.0.113.0 0.0.0.3 area 0
+ network 203.0.113.4 0.0.0.3 area 0
+ network 203.0.113.8 0.0.0.3 area 0
+ network 203.0.113.12 0.0.0.3 area 0
+ network 203.0.113.16 0.0.0.3 area 0
+ log-adjacency-changes
